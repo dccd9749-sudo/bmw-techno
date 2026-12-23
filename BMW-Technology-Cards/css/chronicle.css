@@ -1,0 +1,263 @@
+/* Оформление только для страницы истории */
+.nav-links a[aria-current="page"], h1 span, .tag, footer a:hover {
+  color: var(--accent);
+}
+button, select, summary {
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.cover {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  min-height: clamp(590px, 48vw, 860px);
+  padding: 116px 6vw 80px;
+  background: #101114;
+}
+.cover img, .cover::before {
+  position: absolute;
+  inset: 0 0 0 auto;
+  height: 100%;
+  width: 74%;
+  object-fit: cover;
+  z-index: -2;
+}
+.cover::before {
+  content: "";
+  width: 100%;
+  z-index: -1;
+  background: linear-gradient(90deg,#090a0c 5%,#101114 26%,#101114ba 35%,transparent 57%),
+              linear-gradient(0deg,#08090b,transparent 25%,transparent 75%,#08090b99);
+}
+.tag, .controls, .start {
+  font: bold 11px Arial, sans-serif;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+.tag::before {
+  content: "";
+  display: inline-block;
+  width: 30px;
+  height: 12px;
+  margin-right: 14px;
+  transform: skew(-25deg);
+  background: linear-gradient(90deg,#61b7ff 29%,transparent 29% 35%,#2452bd 35% 64%,transparent 64% 70%,#ef3048 70%);
+}
+h1, h2, h3 {
+  letter-spacing: -.055em;
+  line-height: 1;
+  margin: 24px 0;
+}
+h1 {
+  font-size: clamp(70px, 7.6vw, 148px);
+  line-height: .93;
+}
+.chapter p, .intro p {
+  line-height: 1.65;
+  color: #c6c7cb;
+  font-size: clamp(16px, 1.23vw, 20px);
+}
+.intro p {
+  max-width: min(31vw, 415px);
+}
+.start, .controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.start {
+  width: fit-content;
+  margin-top: 30px;
+  background: var(--accent);
+  color: #101114;
+  padding: 14px 22px;
+}
+.start span {
+  font-size: 20px;
+}
+.controls {
+  position: absolute;
+  right: 6vw;
+  bottom: 5%;
+}
+.controls span {
+  margin-right: 12px;
+  text-shadow: 0 1px 5px #000;
+  white-space: pre;
+}
+.controls button {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid #ffffff80;
+  background: #08090b88;
+  color: white;
+  font-size: 23px;
+}
+.controls button:hover, .start:hover {
+  background: white;
+  color: black;
+}
+/* Хронология */
+.chapter, footer {
+  width: min(88%, 1360px);
+  margin: auto;
+  padding: 64px 0;
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 75px;
+}
+h2 {
+  font-size: clamp(36px, 4vw, 74px);
+}
+#years {
+  display: grid;
+  grid-template-columns: repeat(8,1fr);
+  margin: 36px 0;
+}
+#years button {
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid #393a3e;
+  color: #b9babe;
+  padding: 16px 0;
+  font-size: 17px;
+}
+#years button:hover, #years button[aria-pressed=true] {
+  background: #c5a16d12;
+  border-color: var(--accent);
+  color: var(--accent);
+}
+article {
+  display: grid;
+  grid-template-columns: 36% 1fr;
+  align-items: start;
+  min-height: 230px;
+}
+#year {
+  font: bold min(12vw,180px)/1 Arial,sans-serif;
+  letter-spacing: -.08em;
+  color: var(--accent);
+}
+h3 {
+  font-size: clamp(27px, 2.6vw, 48px);
+  margin: 12px 0;
+}
+/* Сравнение */
+.choices, footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+.choices {
+  margin: 36px 0 16px;
+}
+.choices label {
+  width: 48%;
+  color: #c6c7cb;
+  font-size: 14px;
+}
+select {
+  width: 100%;
+  display: block;
+  background: #17191d;
+  border: 1px solid #45464b;
+  margin-top: 10px;
+  padding: 15px;
+  color: white;
+  font-size: 18px;
+}
+.metric {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  align-items: center;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 21px;
+}
+.metric span:last-child, .choices label:last-child {
+  text-align: right;
+}
+.metric small {
+  text-align: center;
+}
+small {
+  color: #afb0b6;
+  font-size: 14px;
+  line-height: 1.6;
+}
+#results p, #compare #m5-info-button {
+  color: var(--accent);
+}
+#compare #m5-info-button, details a {
+  display: block;
+  margin-top: 24px;
+}
+footer {
+  font-size: 14px;
+}
+footer > a {
+  white-space: nowrap;
+}
+@media (max-width: 900px) {
+  .cover {
+    display: block;
+    padding: 110px 6vw calc(56vw + 74px);
+  }
+  .cover img {
+    inset: auto 0 44px;
+    width: 100%;
+    height: 56vw;
+  }
+  .cover::before {
+    inset: auto 0 44px;
+    height: 56vw;
+    background: linear-gradient(#101114,transparent 20% 80%,#101114);
+  }
+  h1 {
+    font-size: 11vw;
+  }
+  h1 br {
+    display: none;
+  }
+  h1 br + span {
+    display: inline;
+  }
+  .intro p {
+    max-width: 480px;
+  }
+  .controls {
+    bottom: 14px;
+  }
+  #years {
+    grid-template-columns: repeat(4,1fr);
+  }
+  article {
+    display: block;
+  }
+  #year {
+    font-size: 72px;
+  }
+  .chapter, footer {
+    padding: 44px 0;
+  }
+  select {
+    padding: 13px 4px;
+    font-size: 15px;
+  }
+  .metric {
+    font-size: 16px;
+    gap: 6px;
+  }
+  .metric small {
+    font-size: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

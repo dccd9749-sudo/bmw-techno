@@ -1,0 +1,261 @@
+/* Название модели остаётся на своём месте в разметке страницы. */
+#m5-info-button {
+    all: unset;
+    cursor: pointer;
+    font: inherit;
+    color: inherit;
+    letter-spacing: inherit;
+}
+
+#m5-info-button:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.12em;
+}
+
+.history-model {
+    padding: 115px 5vw 0;
+    font: bold 24px Arial, sans-serif;
+}
+
+#m5-info .m5-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    height: 44px;
+    margin: 0;
+    padding: 0 16px;
+    background: #0b111cf5;
+    color: white;
+    border: 1px solid #ffffff47;
+    border-radius: 24px;
+    font: bold 13px Arial, sans-serif;
+    cursor: pointer;
+    box-shadow: 0 4px 16px #0003;
+}
+
+#m5-info .m5-series::before {
+    content: "";
+    display: inline-block;
+    width: 21px;
+    height: 14px;
+    transform: skew(-24deg);
+    background: linear-gradient(90deg, #5db8ff 33%, #2356c3 33% 66%, #f43850 66%);
+}
+
+
+#m5-info .m5-close:hover {
+    background: #164db7;
+}
+
+#m5-info-button:focus-visible,
+#m5-info .m5-close:focus-visible {
+    outline: 3px solid #79caff;
+    outline-offset: 3px;
+}
+
+/* Нативный dialog удерживает фокус внутри открытого окна. */
+html:has(#m5-info[open]) {
+    overflow: hidden;
+}
+
+#m5-info {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    padding: 0;
+    width: min(510px, 92vw);
+    max-width: none;
+    max-height: 90dvh;
+    overflow: auto;
+    overscroll-behavior: contain;
+    border: 0;
+    border-radius: 20px;
+    background: #0c121c;
+    color: #fff;
+    font: 16px Arial, sans-serif;
+    box-shadow: 0 24px 90px #0009;
+}
+
+#m5-info,
+#m5-info * {
+    touch-action: pan-y;
+    box-sizing: border-box;
+}
+
+#m5-info::backdrop {
+    background: #020612b8;
+    backdrop-filter: blur(6px);
+}
+
+#m5-info .m5-close {
+    position: absolute;
+    right: 14px;
+    top: 14px;
+    width: 44px;
+    padding: 0;
+    font: 28px Arial, sans-serif;
+}
+
+#m5-info .m5-photo {
+    height: clamp(130px, 34dvh, 282px);
+    background: url("../M5-Fit/images/m5.webp") center 63% / cover;
+}
+
+#m5-info .m5-content {
+    padding: clamp(18px, 5vw, 30px);
+}
+
+#m5-info .m5-series {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #c2cfe1;
+    font: bold 11px Arial, sans-serif;
+    letter-spacing: 2px;
+}
+
+#m5-heading {
+    margin: 12px 0 22px;
+    font: bold clamp(24px, 6vw, 40px)/1.1 Arial, sans-serif;
+    letter-spacing: -0.04em;
+    text-transform: none;
+    color: white;
+}
+
+#m5-info .m5-specs {
+    display: flex;
+    justify-content: space-between;
+    gap: 6px;
+    margin: 0;
+    padding: 18px 0 0;
+    border-top: 1px solid #ffffff30;
+}
+
+#m5-info dt {
+    font: 12px Arial, sans-serif;
+    color: #b4c3d8;
+}
+
+#m5-info dd {
+    margin: 6px 0 0;
+    font: bold clamp(15px, 4vw, 22px) Arial, sans-serif;
+    color: white;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    #m5-info[open] {
+        animation: showM5 220ms ease-out;
+    }
+
+    @keyframes showM5 {
+        from {
+            opacity: 0;
+            transform: translateY(14px);
+        }
+    }
+}
+#m5-info .m5-specs > div { display: block; }
+
+/* Общее окно услуг. Изображение и текст меняются при выборе карточки. */
+html:has(#service-modal[open]) {
+    overflow: hidden;
+}
+
+#service-modal {
+    width: min(540px, 92vw);
+    max-height: 88dvh;
+    padding: 0;
+    border: 0;
+    border-radius: 20px;
+    background: #0c121c;
+    color: white;
+    overscroll-behavior: contain;
+    box-shadow: 0 24px 90px #0009;
+}
+
+#service-modal::backdrop {
+    background: #020612bd;
+    backdrop-filter: blur(6px);
+}
+
+.service-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 44px;
+    height: 44px;
+    border: 1px solid #ffffff50;
+    border-radius: 50%;
+    background: #0b111ce8;
+    color: white;
+    font: 28px Arial, sans-serif;
+    cursor: pointer;
+}
+
+.service-close:hover,
+.service-close:focus-visible {
+    background: #2356c3;
+    outline: 2px solid white;
+}
+
+.service-image {
+    display: block;
+    width: 100%;
+    height: min(33dvh, 270px);
+    object-fit: cover;
+}
+
+.service-body {
+    padding: clamp(20px, 5vw, 32px);
+}
+
+.service-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font: bold 11px Arial, sans-serif;
+    letter-spacing: 2px;
+    color: #c2cfe1;
+}
+
+.service-label::before {
+    content: "";
+    width: 21px;
+    height: 14px;
+    transform: skew(-24deg);
+    background: linear-gradient(90deg, #5db8ff 33%, #2356c3 33% 66%, #f43850 66%);
+}
+
+#service-title {
+    margin: 14px 0;
+    font: bold clamp(21px, 6vw, 36px)/1.1 Arial, sans-serif;
+    letter-spacing: -0.03em;
+    overflow-wrap: anywhere;
+}
+
+#service-description {
+    margin: 0;
+    color: #ced8e6;
+    font: 16px/1.55 Arial, sans-serif;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    #service-modal[open] {
+        animation: showM5 220ms ease-out;
+    }
+}
+
+/* Переход от характеристик к заявке */
+dialog a.order-link {
+    display: inline-block;
+    padding: 13px 20px;
+    margin-top: 12px;
+    border-radius: 8px;
+    color: #101217;
+    background: #d5b684;
+    font: bold 15px Arial, sans-serif;
+    text-decoration: none;
+}
+dialog a.order-link:hover { background: #f2d8af; }
+.nav-links a.order-nav { color: #e4c18d; }

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Технологии BMW — как это работает</title>
+  <link rel="stylesheet" href="css/history.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/technology.css">
+  <script src="js/menu.js" defer></script>
+  <script src="js/technology.js" defer></script>
+</head>
+<body id="top">
+  <header class="topbar"></header>
+
+  <main class="tech">
+    <div class="label">BMW &nbsp; / &nbsp; Как это работает</div>
+    <h1>Технологии BMW<span>.</span></h1>
+
+    <!-- Кнопки фильтруют карточки по атрибуту data-topic -->
+    <div class="tools" hidden>
+      <div class="filters" role="group" aria-label="Выберите тему">
+        <button data-filter="all" aria-pressed="true">Все темы</button>
+        <button data-filter="drive" aria-pressed="false">Динамика</button>
+        <button data-filter="comfort" aria-pressed="false">Комфорт</button>
+        <button data-filter="energy" aria-pressed="false">Энергия</button>
+      </div>
+      <span id="counter" role="status"></span>
+    </div>
+
+    <!-- Без JavaScript ответы раскрываются прямо в карточках -->
+    <section class="tiles" aria-label="Карточки технологий BMW">
+      <article data-topic="drive">
+        <img src="frames/frame_001.webp" alt="BMW M4 в профиль на мокрой улице">
+        <details>
+          <summary>
+            <span class="label">01 &nbsp; / &nbsp; Динамика</span>
+            <strong>M xDrive</strong>
+            <span>Как BMW распределяет тягу между осями?</span>
+          </summary>
+          <div class="answer">
+            <p>В раздаточной коробке есть многодисковая муфта. Электроника меняет силу сжатия её дисков и тем самым регулирует, какая часть крутящего момента приходит на передние колёса.</p>
+            <p>Например, при разгоне на мокром асфальте сцепления задних шин может не хватить. Тогда система передаёт часть тяги вперёд. Пропорция между осями меняется прямо во время движения.</p>
+          </div>
+        </details>
+      </article>
+
+      <article data-topic="comfort">
+        <img src="frames/frame_010.webp" alt="Руль, центральный экран и консоль BMW M4">
+        <details>
+          <summary>
+            <span class="label">02 &nbsp; / &nbsp; Комфорт</span>
+            <strong>BMW iDrive</strong>
+            <span>Зачем нужен контроллер, если есть экран?</span>
+          </summary>
+          <div class="answer">
+            <p>В версиях iDrive с поворотным контроллером можно прокрутить список, нажатием подтвердить выбор и отдельной кнопкой вернуться на шаг назад.</p>
+            <p>Представьте длинный список музыкальных альбомов. Поворотом шайбы удобно листать названия, а на сенсорном экране проще выбрать точку на карте. Набор способов управления зависит от поколения автомобиля.</p>
+          </div>
+        </details>
+      </article>
+
+      <article data-topic="comfort">
+        <img src="frames/frame_011.webp" alt="Включённые фары BMW M4" loading="lazy">
+        <details>
+          <summary>
+            <span class="label">03 &nbsp; / &nbsp; Комфорт</span>
+            <strong>Selective Beam</strong>
+            <span>Как фары оставляют часть дороги в тени?</span>
+          </summary>
+          <div class="answer">
+            <p>Камера распознаёт свет встречных фар и задних фонарей впереди идущих машин. Система изменяет световой пучок так, чтобы в направлении этих автомобилей оставался затемнённый участок.</p>
+            <p>Когда встречная машина проезжает мимо, границы освещённой области снова меняются. На свободных участках дороги дальний свет может оставаться включённым.</p>
+          </div>
+        </details>
+      </article>
+
+      <article data-topic="energy">
+        <img src="images/bmwix7.webp" alt="Электрический кроссовер BMW iX" loading="lazy">
+        <details>
+          <summary>
+            <span class="label">04 &nbsp; / &nbsp; Энергия</span>
+            <strong>Рекуперация</strong>
+            <span>Куда уходит энергия при замедлении BMW iX?</span>
+          </summary>
+          <div class="answer">
+            <p>Во время разгона батарея питает электромоторы. При замедлении поток энергии может развернуться — колёса вращают моторы, а те работают как генераторы и возвращают часть энергии в батарею.</p>
+            <p>На длинном спуске эффект особенно заметен. Если батарея почти полностью заряжена, она может принять меньше энергии, поэтому интенсивность рекуперации ограничивается.</p>
+          </div>
+        </details>
+      </article>
+
+      <article data-topic="drive">
+        <img src="M5-Fit/images/m5.webp" alt="Синий BMW M5 на гоночной трассе" loading="lazy">
+        <details>
+          <summary>
+            <span class="label">05 &nbsp; / &nbsp; Динамика</span>
+            <strong>M TwinPower Turbo</strong>
+            <span>Как турбокомпрессоры помогают V8 в M5?</span>
+          </summary>
+          <div class="answer">
+            <p>В двигателе M5 Competition F90 выхлопные газы вращают турбины двух турбокомпрессоров. На одном валу с каждой турбиной находится компрессор, который сжимает воздух для цилиндров.</p>
+            <p>В том же объёме помещается больше кислорода. При подаче дополнительного топлива двигатель может развивать больший крутящий момент. Число турбокомпрессоров у других двигателей TwinPower Turbo может отличаться.</p>
+          </div>
+        </details>
+      </article>
+
+      <article data-topic="energy">
+        <img src="images/bmw7s.webp" alt="Серый седан BMW 7 серии" loading="lazy">
+        <details>
+          <summary>
+            <span class="label">06 &nbsp; / &nbsp; Энергия</span>
+            <strong>Гибрид 48 В</strong>
+            <span>Чем электромотор помогает дизелю 740d?</span>
+          </summary>
+          <div class="answer">
+            <p>При замедлении стартер-генератор вырабатывает электричество и заряжает небольшую 48-вольтовую батарею. При следующем разгоне накопленная энергия помогает двигателю вращать колёса.</p>
+            <p>Такой цикл повторяется, например, между городскими светофорами. Стартер-генератор также помогает плавно запустить дизель после остановки. Для этой системы не нужна розетка.</p>
+          </div>
+        </details>
+      </article>
+    </section>
+    <div class="links">
+      <a href="catalog.html">Каталог BMW →</a>
+      <a href="#top">Наверх ↑</a>
+    </div>
+  </main>
+
+  <dialog aria-labelledby="tech-title">
+    <div class="reader">
+      <button class="close" aria-label="Закрыть" autofocus>×</button>
+      <img id="photo" alt="">
+      <div class="copy">
+        <div class="label" id="topic"></div>
+        <h2 id="tech-title"></h2>
+        <div id="text"></div>
+        <button id="next">Следующая карточка →</button>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>

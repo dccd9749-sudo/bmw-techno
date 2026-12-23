@@ -1,0 +1,899 @@
+/* Палитра сайта */
+:root {
+  --bg: #08090b;
+  --white: #f2f0eb;
+  --muted: #92949a;
+  --line: rgba(255,255,255,.18);
+  --accent: #c5a16d;
+}
+/* Расчёт размеров с учётом рамок */
+* {
+  box-sizing: border-box;
+}
+/* Фон и плавная прокрутка */
+html {
+  scroll-behavior: smooth;
+  background: var(--bg);
+}
+/* Шрифт, цвет и границы страницы */
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--white);
+  font-family: 'Montserrat', Arial, sans-serif;
+  overflow-x: hidden;
+}
+/* Базовый вид ссылок */
+a {
+  color: inherit;
+  text-decoration: none;
+}
+/* Прелоадер */
+.preloader {
+  position: fixed; inset: 0; z-index: 9999;
+  background: var(--bg);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  transition: opacity .6s ease, visibility .6s ease;
+}
+/* Скрытие экрана после загрузки */
+.preloader.hidden {
+  opacity: 0;
+  visibility: hidden;
+}
+/* Надпись над полосой загрузки */
+.preloader-text {
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: var(--muted);
+  margin-bottom: 20px;
+  font-family: 'Syncopate', sans-serif;
+}
+/* Фон полосы загрузки */
+.preloader-bar {
+  width: 200px;
+  height: 2px;
+  background: rgba(255,255,255,.1);
+  overflow: hidden;
+}
+/* Ширина заполнения зависит от числа загруженных кадров */
+.preloader-bar span {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--accent);
+  transition: width .3s ease;
+}
+/* Верхняя панель */
+.topbar {
+  height: 76px; padding: 0 5vw; display: flex; align-items: center; justify-content: space-between;
+  border-bottom: 1px solid var(--line); position: fixed; top: 0; left: 0; width: 100%; z-index: 100;
+  background: rgba(8, 9, 11, 0.6); backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+/* Логотип BMW */
+.brand {
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -1px;
+  font-family: 'Syncopate', sans-serif;
+}
+/* Акцентная точка логотипа */
+.brand span {
+  color: var(--accent);
+}
+/* Расположение ссылок меню */
+.nav-links {
+  display: flex;
+  gap: 32px;
+  align-items: center;
+}
+/* Оформление ссылок меню */
+.nav-links a {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #d1d0cd;
+  transition: color 0.3s ease;
+}
+/* Подсветка ссылки при наведении */
+.nav-links a:hover {
+  color: var(--accent);
+}
+/* Кнопка меню (мобилка) */
+.menu-btn {
+  display: none; background: transparent; border: none; color: var(--white);
+  font-family: 'Syncopate', sans-serif; font-size: 10px; cursor: pointer;
+  align-items: center; gap: 12px; padding: 8px 0;
+}
+/* Подсветка кнопки меню */
+.menu-btn:hover {
+  color: var(--accent);
+}
+/* Контейнер значка меню */
+.burger-icon {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  width: 22px;
+  position: relative;
+}
+/* Линии значка меню */
+.burger-icon span {
+  display: block;
+  height: 1px;
+  width: 100%;
+  background: currentColor;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+/* Верхняя линия крестика */
+.menu-btn.active .burger-icon span:first-child {
+  transform: translateY(3px) rotate(45deg);
+}
+/* Нижняя линия крестика */
+.menu-btn.active .burger-icon span:last-child {
+  transform: translateY(-3px) rotate(-45deg);
+}
+/* Секция скролла */
+.experience {
+  height: 400vh; /* Высота скролла, чтобы успели проиграться все кадры */
+  position: relative;
+}
+/* Фиксация кадра в пределах секции */
+.sticky-stage {
+  height: 100vh;
+  position: sticky;
+  top: 0;
+  overflow: hidden;
+}
+/* Размер и положение фотографии */
+.bg-image {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: center; z-index: 1;
+  opacity: 1; transition: opacity .3s ease;
+}
+/* Затемнение краёв кадра */
+.bg-vignette {
+  position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  background: linear-gradient(to bottom, rgba(8,9,11,0.6) 0%, transparent 20%, transparent 60%, rgba(8,9,11,0.95) 100%);
+}
+/* Расположение текста поверх кадра */
+.stage-ui {
+  position: absolute; inset: 0; z-index: 3;
+  display: flex; flex-direction: column; justify-content: space-between;
+  padding: 100px 7vw 50px;
+}
+/* Название модели и счётчик */
+.stage-head {
+  display: flex;
+  justify-content: space-between;
+  color: #aaa;
+  font-size: 10px;
+  letter-spacing: 2px;
+  font-family: 'Syncopate', sans-serif;
+}
+/* Область подписи */
+.stage-content {
+  flex-grow: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; max-width: 900px; padding-bottom: 20px;
+}
+/* Заголовок кадра */
+.photo-title {
+  font-family: 'Syncopate', sans-serif;
+  font-size: clamp(36px, 5vw, 80px); line-height: 1; letter-spacing: -1px;
+  margin: 0; font-weight: 700; text-transform: uppercase;
+  text-shadow: 0 4px 30px rgba(0,0,0,0.8); transition: opacity .2s ease;
+}
+/* Описание кадра */
+.photo-desc {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 16px; color: #d1d0cd; margin-top: 15px; letter-spacing: 0.5px;
+  max-width: 400px; text-shadow: 0 2px 10px rgba(0,0,0,0.9); transition: opacity .2s ease;
+}
+/* Нижняя панель показа */
+.stage-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+/* Фон индикатора прокрутки */
+.progress {
+  height: 2px;
+  background: rgba(255,255,255,0.2);
+  width: 100%;
+}
+/* Заполнение индикатора прокрутки */
+.progress span {
+  height: 100%;
+  width: 0;
+  display: block;
+  background: var(--accent);
+  transition: width .05s linear;
+}
+/* Подсказка под кадром */
+.hint {
+  text-align: center;
+  color: #aaa;
+  font-size: 9px;
+  letter-spacing: 3px;
+  margin: 0;
+  font-family: 'Syncopate', sans-serif;
+}
+/* Футер */
+footer {
+  border-top: 1px solid var(--line);
+  padding: 25px 5vw;
+  display: flex;
+  justify-content: space-between;
+  color: #73757a;
+  font-size: 9px;
+  letter-spacing: 2px;
+  font-family: 'Syncopate', sans-serif;
+}
+/* Мобильная адаптация */
+@media (max-width: 768px) {
+  /* Кнопка мобильного меню */
+  .menu-btn {
+    display: flex;
+  }
+  /* Расположение ссылок меню */
+  .nav-links {
+    position: fixed; top: 62px; left: 0; width: 100%;
+    background: rgba(8, 9, 11, 0.95); backdrop-filter: blur(12px);
+    flex-direction: column; padding: 40px 20px; gap: 30px;
+    transform: translateY(-150%); transition: transform 0.4s ease; z-index: 99;
+    border-bottom: 1px solid var(--line);
+  }
+  /* Открытое мобильное меню */
+  .nav-links.active {
+    transform: translateY(0);
+  }
+  /* Оформление ссылок меню */
+  .nav-links a {
+    font-size: 14px;
+  }
+  /* Расположение верхней панели */
+  .topbar {
+    height: 62px;
+  }
+  /* Длина прокрутки для смены кадров */
+  .experience {
+    height: 300vh;
+  }
+  /* Расположение текста поверх кадра */
+  .stage-ui {
+    padding: 80px 20px 30px;
+  }
+  /* Заголовок кадра */
+  .photo-title {
+    font-size: 36px;
+  }
+  /* Описание кадра */
+  .photo-desc {
+    font-size: 13px;
+  }
+  /* Подвал страницы */
+  footer {
+    padding: 20px;
+    gap: 10px;
+    font-size: 7px;
+    flex-direction: column;
+    text-align: center;
+  }
+}
+/* ================= ОСНОВНЫЕ НАСТРОЙКИ КАРТОЧЕК ================= */
+.bmw-section,
+.bmw-section *,
+.bmw-modal,
+.bmw-modal * {
+  box-sizing: border-box;
+}
+.bmw-section {
+  width: 100%;
+  padding: 60px 30px;
+  background-color: #08090c;
+  font-family: Arial, sans-serif;
+}
+/* ================= КОНТЕЙНЕР ================= */
+.bmw-container {
+  max-width: 1800px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+/* ================= КАРТОЧКА ================= */
+.bmw-card {
+  position: relative;
+  height: 620px;
+  overflow: hidden;
+  border-radius: 16px;
+  border: 1px solid #ffffff20;
+  background-color: #15171c;
+  transition: 0.5s ease;
+}
+/* ================= ФОТОГРАФИЯ ================= */
+.bmw-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  filter: brightness(0.75);
+  transition: 0.8s ease;
+}
+/* ================= ТЕМНЫЙ ГРАДИЕНТ ================= */
+.bmw-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.85) 0%,
+    rgba(0, 0, 0, 0.35) 25%,
+    rgba(0, 0, 0, 0.05) 50%,
+    rgba(0, 0, 0, 0.40) 75%,
+    rgba(0, 0, 0, 0.95) 100%
+  );
+  z-index: 1;
+}
+/* ================= СОДЕРЖИМОЕ ================= */
+.bmw-content {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 30px 25px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  z-index: 2;
+}
+/* ================= КАТЕГОРИЯ ================= */
+.bmw-category {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #b8c5d6;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 4px;
+}
+.bmw-category::before {
+  content: "";
+  width: 30px;
+  height: 3px;
+  background-color: #008cff;
+  box-shadow: 0 0 12px #008cff;
+  transition: 0.4s ease;
+}
+/* ================= ЗАГОЛОВОК ================= */
+.bmw-info h2 {
+  margin: 12px 0 0;
+  color: #ffffff;
+  font-size: clamp(22px, 2vw, 36px);
+  font-weight: 700;
+  letter-spacing: -1px;
+  transition: 0.4s ease;
+}
+/* ================= КНОПКА ================= */
+.bmw-button {
+  position: relative;
+  width: 195px;
+  max-width: 100%;
+  height: 55px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 22px;
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  border-radius: 8px;
+  backdrop-filter: blur(12px);
+  font-size: 17px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.4s ease;
+}
+/* ================= ЗНАЧОК ПЛЮС ================= */
+.bmw-plus {
+  width: 25px;
+  height: 25px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #ffffff99;
+  border-radius: 5px;
+  font-size: 21px;
+  font-weight: 300;
+  transition: 0.5s ease;
+}
+/* ================= АНИМАЦИЯ КАРТОЧКИ ================= */
+.bmw-card:hover {
+  transform: translateY(-10px);
+  border-color: #008cff;
+  box-shadow:
+  0 15px 40px rgba(0, 0, 0, 0.6),
+    0 0 25px rgba(0, 140, 255, 0.2);
+}
+.bmw-card:hover .bmw-image {
+  transform: scale(1.09);
+  filter: brightness(0.95);
+}
+.bmw-card:hover .bmw-category::before {
+  width: 55px;
+}
+.bmw-card:hover .bmw-info h2 {
+  transform: translateX(5px);
+}
+/* ================= АНИМАЦИЯ КНОПКИ ================= */
+.bmw-button:hover,
+.bmw-button:focus-visible {
+  background-color: #0077ed;
+  border-color: #0077ed;
+  box-shadow: 0 0 25px rgba(0, 119, 237, 0.5);
+}
+.bmw-button:hover .bmw-plus {
+  transform: rotate(90deg);
+  background-color: #ffffff;
+  color: #0077ed;
+}
+.bmw-button:active {
+  transform: scale(0.95);
+}
+/* ================= ВСПЛЫВАЮЩЕЕ ОКНО ================= */
+.bmw-modal {
+  width: 500px;
+  max-width: 90%;
+  padding: 0;
+  background-color: #111318;
+  color: #ffffff;
+  border: 1px solid #ffffff25;
+  border-radius: 20px;
+  font-family: Arial, sans-serif;
+}
+.bmw-modal[open] {
+  animation: bmwOpen 0.35s ease;
+}
+.bmw-modal::backdrop {
+  background-color: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(10px);
+}
+.bmw-modal-content {
+  position: relative;
+  padding: 25px;
+}
+.bmw-modal-content img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+.bmw-modal-content h2 {
+  margin: 25px 0 15px;
+  font-size: 28px;
+}
+.bmw-modal-content p {
+  color: #b5b5b5;
+  font-size: 16px;
+  line-height: 1.7;
+}
+/* ================= КНОПКА ЗАКРЫТИЯ ================= */
+.bmw-close {
+  position: absolute;
+  top: 35px;
+  right: 35px;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #000000cc;
+  color: #ffffff;
+  border: 1px solid #ffffff40;
+  border-radius: 50%;
+  font-size: 26px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.bmw-close:hover {
+  background-color: #e63946;
+  transform: rotate(90deg);
+}
+/* ================= АНИМАЦИЯ ОТКРЫТИЯ ================= */
+@keyframes bmwOpen {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+/* ================= АДАПТИВНЫЙ ДИЗАЙН ================= */
+/* Ноутбуки */
+@media (max-width: 1440px) {
+  .bmw-card {
+    height: 520px;
+  }
+  .bmw-content {
+    padding: 25px 20px;
+  }
+}
+/* Планшеты */
+@media (max-width: 1024px) {
+  .bmw-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .bmw-card {
+    height: 550px;
+  }
+  .bmw-info h2 {
+    font-size: 30px;
+  }
+}
+/* Мобильные устройства */
+@media (max-width: 600px) {
+  .bmw-section {
+    padding: 30px 15px;
+  }
+  .bmw-container {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .bmw-card {
+    height: 500px;
+  }
+  .bmw-content {
+    padding: 25px;
+  }
+  .bmw-info h2 {
+    font-size: 28px;
+  }
+  .bmw-button {
+    width: 100%;
+  }
+  .bmw-card:hover {
+    transform: none;
+  }
+  .bmw-modal-content img {
+    height: 220px;
+  }
+}
+
+/* Заголовок и описание перед карточками */
+
+.bmw-intro {
+    max-width: 1100px;
+    margin: 0 auto 50px;
+    padding: 0 20px;
+    text-align: center;
+}
+
+/* Заголовок */
+
+.bmw-intro-title {
+    margin: 0 0 20px;
+    color: #ffffff;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 42px;
+    font-weight: 700;
+    letter-spacing: -1px;
+}
+
+/* Золотистый цвет BMW */
+
+.bmw-intro-title span {
+    color: var(--accent);
+}
+
+/* Декоративная линия */
+
+.bmw-intro-title::after {
+    content: "";
+    display: block;
+    width: 80px;
+    height: 2px;
+    margin: 20px auto;
+    background-color: var(--accent);
+}
+
+/* Описание */
+
+.bmw-intro-text {
+    margin: 0;
+    color: #a5a5a5;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 17px;
+    font-weight: 400;
+    line-height: 1.8;
+}
+
+/* Адаптация под мобильные устройства */
+
+@media (max-width: 768px) {
+    .bmw-intro {
+        margin-bottom: 35px;
+        padding: 0 10px;
+    }
+    .bmw-intro-title {
+        font-size: 28px;
+    }
+    .bmw-intro-text {
+        font-size: 14px;
+        line-height: 1.7;
+    }
+}
+
+/* Пять карточек в одном ряду */
+.bmw-container {
+    grid-template-columns: repeat(5, 1fr);
+}
+
+/* Кнопка перехода на страницу BMW M5 */
+.bmw-m5-link {
+    text-decoration: none;
+}
+
+/* Ноутбуки */
+@media (max-width: 1440px) {
+    .bmw-container {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* Планшеты */
+@media (max-width: 1024px) {
+    .bmw-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Телефоны */
+@media (max-width: 600px) {
+    .bmw-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Логотип сайта */
+.brand {
+    display: flex;
+    align-items: center;
+}
+
+.logo {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+    transition: 0.4s ease;
+}
+
+/* Анимация при наведении */
+.logo:hover {
+    transform: scale(1.1);
+    filter: drop-shadow(0 0 10px #008cff);
+}
+
+/* Адаптация под телефон */
+@media (max-width: 768px) {
+    .logo {
+        width: 45px;
+        height: 45px;
+    }
+}
+
+/* Размер всего блока. Высоту можно менять здесь. */
+.ts {
+position: relative;
+isolation: isolate;
+overflow: hidden;
+width: 100%;
+height: 100svh;
+min-height: 360px;
+color: white;
+background-color: #202426;
+font-family: inherit;
+}
+
+/* Фон занимает весь блок, включая пространство за рамкой. */
+.ts__frame {
+z-index: 2;
+}
+
+.ts__slides,
+.ts__slide {
+position: absolute;
+inset: 0;
+}
+
+.ts__slide,
+.ts__cards button {
+background-size: cover;
+background-position: center;
+}
+
+/* Внешняя рамка. Клики по ссылкам внутри слайда проходят сквозь неё. */
+.ts__frame {
+position: absolute;
+inset: 9%;
+border: 3px solid rgb(255 255 255 / 38%);
+border-radius: clamp(18px, 3vw, 40px);
+pointer-events: none;
+}
+
+.ts button {
+padding: 0;
+border: 0;
+color: inherit;
+background-color: transparent;
+font: inherit;
+cursor: pointer;
+pointer-events: auto;
+}
+
+.ts button:focus-visible {
+outline: 2px solid currentColor;
+outline-offset: 5px;
+}
+
+/* Вертикальные номера и линии по краям. */
+.ts__numbers {
+position: absolute;
+inset: 11% auto 11% 3%;
+display: flex;
+flex-direction: column;
+align-items: center;
+gap: clamp(6px, 1vh, 16px);
+}
+
+.ts__numbers::before,
+.ts__numbers::after {
+content: "";
+flex: 1;
+width: 2px;
+background-color: currentColor;
+opacity: 0.7;
+}
+
+.ts__numbers::before {
+order: -1;
+}
+
+.ts__numbers::after {
+order: 99;
+}
+
+.ts__numbers button {
+min-width: 44px;
+min-height: 38px;
+font-size: clamp(17px, 2.1vw, 32px);
+font-weight: 700;
+opacity: 0.6;
+}
+
+.ts__numbers button[aria-pressed="true"] {
+order: 2;
+opacity: 1;
+transform: scale(1.55);
+}
+
+/* Размер и положение карточек. */
+.ts__cards {
+position: absolute;
+right: 3%;
+bottom: 5%;
+display: flex;
+gap: 1.8%;
+width: 62%;
+}
+
+.ts__cards button {
+flex: 1;
+min-width: 0;
+aspect-ratio: 4 / 5;
+border: 1px solid rgb(255 255 255 / 50%);
+border-radius: 10px;
+overflow: hidden;
+}
+
+.ts__cards button[aria-pressed="true"] {
+border-color: white;
+box-shadow: inset 0 0 0 2px white, 0 0 16px #0006;
+}
+
+@media (max-width: 640px) {
+.ts {
+height: 100svh;
+}
+
+.ts__frame {
+    inset: 5%;
+}
+
+.ts__cards {
+    width: 76%;
+}
+
+
+}
+
+/* На низких экранах оставляем место над и под номерами. */
+@media (max-height: 520px) {
+.ts__cards {
+max-width: 65svh;
+}
+
+.ts__numbers button {
+    min-height: 30px;
+    font-size: 18px;
+}
+
+}
+
+/* Заголовок и кнопка над рядом миниатюр. */
+.ts__slide::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(0deg, #020913bc, #02091345 65%, transparent);
+}
+
+.ts__content {
+    position: absolute;
+    right: 12%;
+    bottom: 40%;
+    width: 64%;
+    text-align: right;
+}
+
+.ts__content h2 {
+    margin: 0 0 18px;
+    font: bold clamp(20px, min(5vw, 8vh), 86px)/1.05 Arial, sans-serif;
+    letter-spacing: -0.035em;
+    text-shadow: 0 2px 18px #000a;
+}
+
+.ts .service-open {
+    background: #fff;
+    color: #101623;
+    padding: 0 24px;
+    min-height: 44px;
+    border-radius: 24px;
+    font: bold 14px Arial, sans-serif;
+}
+
+.ts .service-open:hover {
+    background: #2356c3;
+    color: white;
+}
+
+.ts__cards {
+    max-width: 100svh;
+}
+
+@media (max-width: 640px) {
+    .ts__content {
+        right: 9%;
+        bottom: 34%;
+        width: 69%;
+    }
+
+    .ts__content h2 {
+        font-size: 6.3vw;
+    }
+}
+
+@media (max-height: 520px) {
+    .ts__content {
+        bottom: 36%;
+    }
+
+    .ts__content h2 {
+        font-size: min(4vw, 6vh);
+        margin-bottom: 8px;
+    }
+
+    .ts__cards {
+        max-width: 65svh;
+    }
+}

@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <!-- Кодировка, параметры экрана и заголовок вкладки -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#08090b">
+  <title>BMW M4 — Scroll Experience</title>
+  <!-- Шрифты Montserrat и Syncopate -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Syncopate:wght@700&display=swap" rel="stylesheet">
+  <!-- Общие стили и оформление меню -->
+  <link rel="stylesheet" href="css/history.css">
+  <link rel="stylesheet" href="css/style.css">
+    <!-- Общее окно BMW M5 для всех страниц -->
+    <link rel="stylesheet" href="css/modal.css">
+    <script src="js/modal.js" defer></script>
+  <link rel="stylesheet" href="css/order.css">
+</head>
+<body>
+  <!-- Экран загрузки кадров с процентами и полосой прогресса -->
+  <div class="preloader" id="preloader">
+    <div class="preloader-text">ЗАГРУЗКА <span id="load-progress">0%</span></div>
+    <div class="preloader-bar"><span id="load-bar"></span></div>
+  </div>
+  <!-- Начальная шапка. После загрузки menu.js заменяет её содержимое -->
+  <header class="topbar">
+    <!-- Логотип сайта -->
+<a class="brand" href="index.html">
+    <img src="images/logo.webp" alt="BMW" class="logo">
+</a>
+    <!-- Ссылки основной навигации -->
+    <nav class="nav-links" id="nav-links">
+      <a href="index.html">ГЛАВНАЯ</a>
+      <a href="history.html">ИСТОРИЯ</a>
+      <a href="catalog.html">КАТАЛОГ</a>
+      <a href="technology.html">ТЕХНОЛОГИИ</a>
+      <a href="#about">О ПРОЕКТЕ</a>
+      <a class="order-nav" href="#order">ЗАЯВКА</a>
+    </nav>
+    <!-- Кнопка мобильного меню -->
+    <button class="menu-btn" id="menu-btn" aria-label="Открыть меню">
+      <span class="menu-text">МЕНЮ</span>
+      <div class="burger-icon"><span></span><span></span></div>
+    </button>
+  </header>
+  <main>
+    <!-- Прокрутка этой секции управляет сменой кадров BMW M4 -->
+    <section class="experience" id="experience">
+      <!-- Пока секция прокручивается, изображение остаётся на экране -->
+      <div class="sticky-stage">
+        <img id="sequence" class="bg-image" src="frames/frame_001.webp" alt="BMW M4">
+        <div class="bg-vignette"></div>
+        <!-- Элементы поверх фотографии -->
+        <div class="stage-ui">
+          <!-- Название модели и номер кадра -->
+          <div class="stage-head">
+            <span>BMW / M4</span>
+            <span id="counter">01 / 08</span>
+          </div>
+          <!-- Заголовок и описание из массива frameTexts -->
+          <div class="stage-content">
+            <h2 class="photo-title" id="photo-title">СИЛУЭТ</h2>
+            <p class="photo-desc" id="photo-desc">Безупречные пропорции и агрессивная эстетика.</p>
+          </div>
+          <!-- Прогресс прокрутки и подсказка -->
+          <div class="stage-bottom">
+            <div class="progress"><span id="progress"></span></div>
+            <p class="hint" id="hint">ПРОКРУЧИВАЙ КОЛЁСИКО МЫШИ</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+<!-- Заголовок и описание перед карточками автомобилей -->
+
+<div class="bmw-intro" id="about">
+    <h2 class="bmw-intro-title">
+        Автомобили <span>BMW</span> в наличии
+    </h2>
+    <p class="bmw-intro-text">
+        Купить BMW — это не мечта, а реальность.
+        Откройте для себя мир немецкого качества,
+        инновационных технологий и непревзойдённой динамики.
+        Выберите автомобиль своей мечты из представленного
+        модельного ряда BMW.
+    </p>
+</div>
+
+  <!-- ================= КАРТОЧКИ BMW ================= -->
+  <section class="bmw-section" id="models">
+    <div class="bmw-container">
+      <!-- Карточка 1 -->
+      <div class="bmw-card">
+        <!-- Фотография автомобиля и затемняющий слой -->
+        <img
+          src="images/bmw4s.webp"
+          alt="BMW 4 серии"
+          class="bmw-image"
+        >
+        <div class="bmw-overlay"></div>
+        <!-- Категория, название модели и кнопка поверх фотографии -->
+        <div class="bmw-content">
+          <div class="bmw-info">
+            <span class="bmw-category">
+              COUPE
+            </span>
+            <h2>BMW 4 СЕРИИ</h2>
+          </div>
+          <!-- Атрибут data-model связывает кнопку с данными автомобиля -->
+          <button
+            class="bmw-button"
+            data-model="bmw4"
+          >
+            Перейти
+            <span class="bmw-plus">+</span>
+          </button>
+        </div>
+      </div> 
+      <!-- Карточка 2 -->
+      <div class="bmw-card">
+        <!-- Фотография автомобиля и затемняющий слой -->
+        <img
+          src="images/bmw7s.webp"
+          alt="BMW 7 серии"
+          class="bmw-image"
+        >
+        <div class="bmw-overlay"></div>
+        <!-- Категория, название модели и кнопка поверх фотографии -->
+        <div class="bmw-content">
+          <div class="bmw-info">
+            <span class="bmw-category">
+              SEDAN
+            </span>
+            <h2>BMW 7 СЕРИИ</h2>
+          </div>
+          <!-- Атрибут data-model связывает кнопку с данными автомобиля -->
+          <button
+            class="bmw-button"
+            data-model="bmw7"
+          >
+            Перейти
+            <span class="bmw-plus">+</span>
+          </button>
+        </div>
+      </div>
+      <!-- Карточка 3 -->
+      <div class="bmw-card">
+        <!-- Фотография автомобиля и затемняющий слой -->
+        <img
+          src="images/bmwx7.webp"
+          alt="BMW X7"
+          class="bmw-image"
+        >
+        <div class="bmw-overlay"></div>
+        <!-- Категория, название модели и кнопка поверх фотографии -->
+        <div class="bmw-content">
+          <div class="bmw-info">
+            <span class="bmw-category">
+              SUV
+            </span>
+            <h2>BMW X7</h2>
+          </div>
+          <!-- Атрибут data-model связывает кнопку с данными автомобиля -->
+          <button
+            class="bmw-button"
+            data-model="bmwx7"
+          >
+            Перейти
+            <span class="bmw-plus">+</span>
+          </button>
+        </div>
+      </div>
+      <!-- Карточка 4 -->
+      <div class="bmw-card">
+        <!-- Фотография автомобиля и затемняющий слой -->
+        <img
+          src="images/bmwix7.webp"
+          alt="BMW iX"
+          class="bmw-image"
+        >
+        <div class="bmw-overlay"></div>
+        <!-- Категория, название модели и кнопка поверх фотографии -->
+        <div class="bmw-content">
+          <div class="bmw-info">
+            <span class="bmw-category">
+              ELECTRIC
+            </span>
+            <h2>BMW iX</h2>
+          </div>
+          <!-- Атрибут data-model связывает кнопку с данными автомобиля -->
+          <button
+            class="bmw-button"
+            data-model="bmwix"
+          >
+            Перейти
+            <span class="bmw-plus">+</span>
+          </button>
+        </div>
+      </div>
+      <!-- Карточка 5 — BMW M5 Competition -->
+<div class="bmw-card">
+    <img
+        src="images/m5.jfif"
+        alt="BMW M5 Competition"
+        class="bmw-image"
+    >
+    <div class="bmw-overlay"></div>
+    <div class="bmw-content">
+        <div class="bmw-info">
+            <span class="bmw-category">
+                COMPETITION
+            </span>
+            <h2><button type="button" id="m5-info-button" aria-label="Характеристики BMW M5" aria-haspopup="dialog" aria-controls="m5-info">BMW M5</button></h2>
+        </div>
+        <a href="M5-Fit/m5.html" class="bmw-button bmw-m5-link">
+            Перейти
+            <span class="bmw-plus">+</span>
+        </a>
+    </div>
+</div>
+    </div>
+  </section>
+  <!-- ================= ВСПЛЫВАЮЩЕЕ ОКНО ================= -->
+  <dialog class="bmw-modal" id="bmwModal"
+      aria-labelledby="bmwTitle">
+    <div class="bmw-modal-content">
+      <!-- Кнопка закрытия окна -->
+      <button
+        class="bmw-close"
+        aria-label="Закрыть"
+      >
+        &times;
+      </button>
+      <!-- При открытии script.js подставляет фото, название и описание -->
+      <img
+        id="bmwModalImage"
+        src=""
+        alt=""
+      >
+      <h2 id="bmwTitle"></h2>
+      <p id="bmwDescription"></p>
+      <a class="order-link" href="#order">Оставить заявку →</a>
+    </div>
+  </dialog>
+
+<!-- Начало блока для вставки на сайт -->
+<section class="ts" aria-label="Услуги BMW" aria-roledescription="карусель">
+
+    <!-- В data-image укажи путь к фото. Оно появится на фоне и на карточке.
+         Если нужна отдельная миниатюра, укажи её путь в data-preview. -->
+    <div class="ts__slides" aria-live="polite">
+
+        <!-- Слайд 01 -->
+        <div
+            class="ts__slide"
+            data-image="images/images-slider/polirovka.webp"
+            data-preview=""
+            role="group"
+            aria-label="1 из 5"
+        >
+            <div class="ts__content">
+                <h2>Полировка</h2>
+                <p hidden>Сначала осматриваем покрытие и измеряем толщину краски. Затем подбираем пасту и полируем кузов, чтобы убрать мелкие царапины и вернуть блеск.</p>
+                <button type="button" class="service-open" aria-haspopup="dialog" aria-controls="service-modal">
+                    Подробнее
+                </button>
+            </div>
+        </div>
+
+        <!-- Слайд 02 -->
+        <div
+            class="ts__slide"
+            data-image="images/images-slider/diagnoz.webp"
+            data-position="center 22%"
+            data-preview=""
+            role="group"
+            aria-label="2 из 5"
+            hidden
+        >
+            <div class="ts__content">
+                <h2>Компьютерная диагностика</h2>
+                <p hidden>Подключаем сканер к автомобилю и считываем ошибки электронных блоков. Проверяем показания датчиков и объясняем, какие узлы требуют дополнительной проверки.</p>
+                <button type="button" class="service-open" aria-haspopup="dialog" aria-controls="service-modal">
+                    Подробнее
+                </button>
+            </div>
+        </div>
+
+        <!-- Слайд 03 -->
+        <div
+            class="ts__slide"
+            data-image="images/images-slider/shina.webp"
+            data-preview=""
+            role="group"
+            aria-label="3 из 5"
+            hidden
+        >
+            <div class="ts__content">
+                <h2>Шиномонтаж</h2>
+                <p hidden>Проверяем состояние шин и дисков, меняем резину и балансируем колёса. После установки выставляем давление по рекомендации для вашей модели BMW.</p>
+                <button type="button" class="service-open" aria-haspopup="dialog" aria-controls="service-modal">
+                    Подробнее
+                </button>
+            </div>
+        </div>
+
+        <!-- Слайд 04 -->
+        <div
+            class="ts__slide"
+            data-image="images/images-slider/det3.webp"
+            data-preview=""
+            role="group"
+            aria-label="4 из 5"
+            hidden
+        >
+            <div class="ts__content">
+                <h2>Детейлинг-студия</h2>
+                <p hidden>Очищаем кузов, диски и труднодоступные участки салона. Для кожи, ткани и пластика подбираем отдельные средства. Объём работ зависит от состояния автомобиля.</p>
+                <button type="button" class="service-open" aria-haspopup="dialog" aria-controls="service-modal">
+                    Подробнее
+                </button>
+            </div>
+        </div>
+
+        <!-- Слайд 05 -->
+        <div
+            class="ts__slide"
+            data-image="images/images-slider/plenka.webp"
+            data-preview=""
+            role="group"
+            aria-label="5 из 5"
+            hidden
+        >
+            <div class="ts__content">
+                <h2>Бронеплёнки</h2>
+                <p hidden>Защитная плёнка помогает уберечь краску от мелких сколов. Можно оклеить весь кузов или отдельные зоны, например бампер, переднюю часть капота и корпуса зеркал.</p>
+                <button type="button" class="service-open" aria-haspopup="dialog" aria-controls="service-modal">
+                    Подробнее
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Верхняя часть рамки свободна для логотипа и меню -->
+    <div class="ts__frame">
+
+        <!-- Номера и карточки создаются автоматически из слайдов -->
+        <div class="ts__numbers" role="group" aria-label="Номера слайдов"></div>
+
+        <!-- Карточки идут в том же порядке, что и слайды -->
+        <div class="ts__cards" role="group" aria-label="Миниатюры"></div>
+
+    </div>
+</section>
+
+  <!-- Одно окно для всех пяти услуг. Содержимое подставляет modal.js. -->
+  <dialog id="service-modal" aria-labelledby="service-title" aria-describedby="service-description">
+      <div class="service-card">
+          <button class="service-close" type="button" aria-label="Закрыть окно" autofocus>×</button>
+          <img class="service-image" alt="">
+          <div class="service-body">
+              <div class="service-label">BMW / СЕРВИС</div>
+              <h2 id="service-title"></h2>
+              <p id="service-description"></p>
+          </div>
+      </div>
+  </dialog>
+
+  <!-- Заявка. Ошибки выводятся под соответствующими полями. -->
+  <section id="order" class="order" aria-labelledby="order-title">
+    <div class="order-preview">
+      <img id="order-photo" src="images/m5.jfif" alt="BMW M5 Competition">
+      <div>
+        <span>BMW / ВАШ ВЫБОР</span>
+        <h2 id="order-car">BMW M5 Competition</h2>
+      </div>
+    </div>
+    <form id="order-form" novalidate>
+      <h2 id="order-title">Заявка на BMW</h2>
+      <p class="order-note" id="order-note">Выберите модель и укажите контактные данные.</p>
+
+      <div class="order-wide">
+        <label for="model">Модель BMW</label>
+        <select id="model" name="model" required aria-describedby="model-error">
+          <option value="">Выберите модель</option>
+          <option value="bmw4" data-photo="images/bmw4s.webp">BMW 4 серии</option>
+          <option value="bmw7" data-photo="images/bmw7s.webp">BMW 7 серии</option>
+          <option value="bmwx7" data-photo="images/bmwx7.webp">BMW X7</option>
+          <option value="bmwix" data-photo="images/bmwix7.webp">BMW iX</option>
+          <option value="m5" data-photo="images/m5.jfif">BMW M5 Competition</option>
+        </select>
+        <small id="model-error" aria-live="polite"></small>
+      </div>
+      <div>
+        <label for="firstName">Имя</label>
+        <input id="firstName" name="firstName" autocomplete="given-name" placeholder="Султан" required aria-describedby="firstName-error">
+        <small id="firstName-error" aria-live="polite"></small>
+      </div>
+      <div>
+        <label for="lastName">Фамилия</label>
+        <input id="lastName" name="lastName" autocomplete="family-name" placeholder="Асанов" required aria-describedby="lastName-error">
+        <small id="lastName-error" aria-live="polite"></small>
+      </div>
+      <div>
+        <label for="phone">Телефон</label>
+        <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+996 555 123 456" required aria-describedby="phone-error">
+        <small id="phone-error" aria-live="polite"></small>
+      </div>
+      <div>
+        <label for="email">Электронная почта</label>
+        <input id="email" name="email" type="email" autocomplete="email" placeholder="name@example.com" required aria-describedby="email-error">
+        <small id="email-error" aria-live="polite"></small>
+      </div>
+      <div class="order-wide">
+        <label for="comment">Комментарий <span>· необязательно</span></label>
+        <textarea id="comment" name="comment" rows="3" placeholder="Цвет, комплектация или вопрос о модели" aria-describedby="comment-error"></textarea>
+        <small id="comment-error" aria-live="polite"></small>
+      </div>
+      <button type="submit">Отправить заявку →</button>
+      <p id="order-result" role="status"></p>
+    </form>
+  </section>
+
+  <!-- Подвал главной страницы -->
+  <footer>
+    <span>BMW / SCROLL EXPERIENCE</span>
+    <span>DESIGNED TO MOVE</span>
+  </footer>
+  <!-- Смена кадров, карточки и общая шапка -->
+  <script src="js/script.js"></script>
+  <script src="js/menu.js"></script>
+  <script src="js/validation.js"></script>
+  <script src="js/order.js"></script>
+</body>
+</html>

@@ -1,0 +1,423 @@
+/* Полотно постера */
+* {
+    box-sizing: border-box;
+}
+body {
+    margin: 0;
+    background: #060f1d;
+    font-family: Arial, sans-serif;
+}
+main {
+    width: 100%;
+    margin: auto;
+    container-type: inline-size;
+    background: #fbf2e9;
+    color: #092341;
+}
+header, footer, .details {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+header {
+    padding: 5% 4% 0;
+    background: linear-gradient(115deg,#cfd9df,transparent 40%,#fff6ee);
+    text-transform: uppercase;
+}
+/* Боковые подписи */
+aside {
+    width: 20%;
+    font: bold 1.65cqw/1.3 monospace;
+    letter-spacing: .08em;
+}
+aside:last-child {
+    text-align: right;
+    background: repeating-linear-gradient(0deg,transparent 0 13px,#20304411 13px 14px);
+}
+svg {
+    display: block;
+    margin: 10% auto;
+    opacity: .68;
+}
+ol {
+    margin: 15% 0 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: model;
+}
+ol li {
+    padding: .45em 0;
+    counter-increment: model;
+    border-top: 1px solid #12345633;
+}
+ol li::before {
+    content: "0" counter(model) " / ";
+    color: #667482;
+}
+ol li:last-child {
+    color: #ac2430;
+}
+/* Центральная типографика */
+.name {
+    width: 60%;
+    text-align: center;
+}
+i {
+    display: inline-block;
+    width: 9cqw;
+    height: 4cqw;
+    transform: skew(-28deg);
+    background: linear-gradient(90deg,#269fe2 33%,#163c83 33% 66%,#d52934 66%);
+}
+h1 {
+    font: 500 10cqw/1 Arial,sans-serif;
+    letter-spacing: .22em;
+    padding-left: .22em;
+    margin: 1cqw 0 2cqw;
+    color: #124476;
+}
+strong {
+    display: block;
+    margin-left: -.16em;
+    font: italic 1000 24cqw/.88 Arial,sans-serif;
+    letter-spacing: -.09em;
+    background: linear-gradient(155deg,#237ab7,#032753 70%);
+    background-clip: text;
+    color: transparent;
+}
+#series {
+    font: italic bold 2cqw monospace;
+    letter-spacing: .17em;
+    color: #a22d38;
+}
+/* Плавный переход от светлой шапки к асфальту */
+.photo {
+    background: linear-gradient(#fbf2e9 30%,#0b192c 80%);
+}
+.photo img {
+    display: block;
+    width: 100%;
+    mask-image: linear-gradient(transparent,black 18% 89%,transparent);
+}
+section {
+    padding: 1% 4% 4%;
+    color: white;
+    background: linear-gradient(#0b192c,#060e1b);
+}
+h2, h3, dt {
+    font: italic bold clamp(11px,1.5cqw,16px) monospace;
+    text-transform: uppercase;
+    letter-spacing: .09em;
+}
+h2 {
+    color: #ff7269;
+}
+dl {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 16px;
+}
+dd {
+    font: italic 900 5cqw Arial,sans-serif;
+    margin: 0;
+}
+small {
+    font-size: .36em;
+}
+dt {
+    color: #b7c6d9;
+    letter-spacing: 0;
+}
+.details {
+    border-block: 1px solid #ffffff42;
+    margin: 4% 0;
+    padding: 3% 0;
+    gap: 4%;
+    font-size: clamp(14px,1.7cqw,17px);
+    line-height: 1.55;
+}
+ul, h3 {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+h3 {
+    margin-bottom: 10px;
+}
+p {
+    flex: 1;
+    color: #c2cede;
+}
+a {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    border: 1px solid #91a6c1;
+    padding: 14px 20px;
+    color: white;
+    background: transparent;
+    font-weight: bold;
+    cursor: pointer;
+}
+a:hover {
+    background: #154782;
+}
+footer {
+    justify-content: start;
+    gap: 4%;
+    padding-left: 2%;
+    text-transform: uppercase;
+    font-size: 2.6cqw;
+    letter-spacing: .06em;
+}
+@media (max-width: 650px) {
+    aside {
+        font-size: max(8px, 2cqw);
+    }
+    dl {
+        grid-template-columns: repeat(2,1fr);
+    }
+    dd {
+        font-size: 9cqw;
+    }
+    .details {
+        display: block;
+        padding: 20px 0;
+    }
+    .details a {
+        width: 100%;
+    }
+}
+
+dl div {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+}
+
+/* Удобное чтение на узких экранах */
+@media (max-width: 650px) {
+    header {
+        padding: 6% 3% 3%;
+    }
+    aside {
+        width: 24%;
+        letter-spacing: 0;
+    }
+    .name {
+        width: 52%;
+    }
+    #series {
+        font-size: 2.45vw;
+        letter-spacing: .06em;
+    }
+    .details {
+        font-size: 16px;
+    }
+    footer {
+        font-size: 3.2vw;
+    }
+}
+/* Полноразмерное фото без JavaScript */
+.zoom {
+    display: none;
+}
+.zoom:target {
+    position: fixed;
+    inset: 0;
+    z-index: 5;
+    display: grid;
+    place-items: center;
+    background: #050a11f7;
+    padding: 0;
+    border: none;
+}
+.zoom img {
+    width: 100%;
+    height: 100dvh;
+    object-fit: contain;
+}
+.zoom span {
+    position: absolute;
+    right: 16px;
+    top: 16px;
+    background: #061125de;
+    padding: 14px;
+}
+body:has(.zoom:target) {
+    overflow: hidden;
+}
+
+/* Ноутбуки. Две строки занимают видимую высоту окна.
+   При добавлении длинного текста страница может прокручиваться. */
+@media (min-width: 900px) and (min-height: 540px) and (min-aspect-ratio: 6/5) {
+    main {
+        display: grid;
+        min-height: 100vh;
+        min-height: 100dvh;
+        grid-template-columns: 1fr min(65vw, 116dvh);
+        grid-template-rows: minmax(65dvh, auto) minmax(35dvh, auto);
+    }
+    header {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        align-content: center;
+        gap: 2dvh 3vw;
+        padding: 1dvh 3vw;
+        background: linear-gradient(115deg, #d8e1e8, #fbf2e9 72%);
+    }
+    .name {
+        grid-area: 1 / 1 / 2 / 3;
+        width: 100%;
+    }
+    i {
+        width: 7dvh;
+        height: 3dvh;
+    }
+    h1 {
+        font-size: min(5.3vw, 7.5dvh);
+        margin: 1dvh 0;
+    }
+    strong {
+        font-size: min(13vw, 18dvh);
+    }
+    #series {
+        font-size: clamp(12px, 2dvh, 22px);
+    }
+    aside {
+        width: 100%;
+        font-size: clamp(11px, 1.65dvh, 1.16vw);
+        line-height: 1.15;
+    }
+    ol {
+        margin-top: 1dvh;
+    }
+    ol li {
+        padding: .32dvh 0;
+    }
+    svg {
+        width: min(100%, 15dvh);
+        margin: .5dvh 0 .5dvh auto;
+    }
+    /* Фотография не растягивается. Обрезаем преимущественно небо. */
+    .photo {
+        position: relative;
+        background: #fbf2e9;
+    }
+    .photo img {
+        position: absolute;
+        inset: 0;
+        height: 100%;
+        object-fit: cover;
+        object-position: 50% 82%;
+        mask-image: linear-gradient(90deg, transparent, black 5%);
+    }
+    /* Название версии и заголовок находятся на одной линии. */
+    section {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-content: space-evenly;
+        align-items: center;
+        padding: 1dvh 4vw;
+        row-gap: .7dvh;
+    }
+    h2, h3, dt {
+        font-size: clamp(11px, 1.65dvh, 17px);
+        margin: 0;
+    }
+    footer {
+        grid-area: 1 / 2;
+        padding: 0;
+        gap: 1vw;
+        font-size: clamp(12px, 1.8dvh, 21px);
+    }
+    footer i {
+        width: 3.8dvh;
+        height: 1.7dvh;
+    }
+    dl, .details {
+        grid-column: 1 / -1;
+        margin: 0;
+    }
+    dd {
+        font-size: min(4vw, 6dvh);
+        line-height: 1.1;
+    }
+    .details {
+        border-bottom: 0;
+        padding: 1.4dvh 0 0;
+        gap: 3vw;
+        font-size: clamp(13px, 1.95dvh, 19px);
+        line-height: 1.35;
+    }
+    .details div {
+        flex: 0 0 38%;
+    }
+    h3 {
+        margin-bottom: .5dvh;
+    }
+    ul {
+        display: grid;
+        grid-template-columns: auto auto;
+        column-gap: 1vw;
+    }
+    p {
+        margin: 0;
+        max-width: 65ch;
+    }
+    .details a {
+        padding: 1.6dvh 1.5vw;
+        white-space: nowrap;
+    }
+}
+@media (min-width: 900px) and (min-aspect-ratio: 6/5) and (max-aspect-ratio: 3/2) and (min-height: 540px) {
+    main {
+        grid-template-rows: minmax(43.33vw, auto) minmax(calc(100dvh - 43.33vw), auto);
+    }
+    strong {
+        font-size: 12vw;
+    }
+}
+/* Планшеты и телефоны */
+@media (max-width: 899px) {
+    .details {
+        flex-wrap: wrap;
+        row-gap: 14px;
+    }
+    .details a {
+        width: 100%;
+    }
+}
+@media (max-width: 540px) {
+    header {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        padding: 16px 6%;
+        gap: 14px;
+    }
+    .name {
+        grid-area: 1 / 1 / 2 / 3;
+        width: 100%;
+    }
+    aside {
+        width: 100%;
+        font-size: 11px;
+    }
+    ol {
+        margin-top: 6px;
+    }
+    ol li {
+        padding: 2px 0;
+    }
+    svg {
+        width: 100px;
+        margin: 6px 0 6px auto;
+    }
+    #series {
+        font-size: 12px;
+    }
+    h2, h3, dt {
+        font-size: 12px;
+    }
+}

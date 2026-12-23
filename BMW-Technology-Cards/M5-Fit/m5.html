@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>BMW M5 Competition</title>
+    <link rel="stylesheet" href="m5.css">
+    <!-- Общее окно BMW M5 для всех страниц -->
+    <link rel="stylesheet" href="../css/modal.css">
+    <script src="../js/modal.js" defer></script>
+</head>
+<body>
+<main>
+    <!-- Верхняя часть постера -->
+    <header>
+        <aside>
+            <b>BMW M<br>Motorsport</b>
+            <ol>
+                <li>E28</li>
+                <li>E34</li>
+                <li>E39</li>
+                <li>E60</li>
+                <li>F10</li>
+                <li>F90</li>
+            </ol>
+        </aside>
+        <div class="name">
+            <i></i>
+            <h1><button type="button" id="m5-info-button" aria-label="Характеристики BMW M5" aria-haspopup="dialog" aria-controls="m5-info">BMW<strong>M5</strong></button></h1>
+            <div id="series">F90 • Competition</div>
+        </div>
+        <aside>
+            <b>Техническая<br>серия</b>
+            <svg viewBox="0 0 120 100" fill="none" stroke="currentColor" aria-hidden="true">
+                <defs>
+                    <g id="piston">
+                        <path d="M-10 0H10V17L4 20V49L8 55V62H-8V55L-4 49V20L-10 17Z M-10 4H10 M-10 8H10"/>
+                        <circle cy="14" r="3"/><circle cy="58" r="5"/>
+                    </g>
+                </defs>
+                <path d="M0 77H120M60 0V100M0 10H120" stroke-dasharray="3 4"/>
+                <use href="#piston" transform="translate(19 36) rotate(-45)"/>
+                <use href="#piston" transform="translate(101 36) rotate(45)"/>
+                <circle cx="60" cy="77" r="14"/>
+            </svg>
+            <em id="engine">V8 • 4,4 л</em>
+        </aside>
+    </header>
+    <!-- Главное фото -->
+    <div class="photo"><img src="images/m5.webp" alt="Синий BMW M5 на гоночной трассе"></div>
+    <!-- Данные автомобиля -->
+    <section>
+        <h2>Характеристики</h2>
+        <!-- Замените примеры характеристик своими данными -->
+        <dl>
+            <div>
+                <dt>Мощность</dt>
+                <dd>625 <small>л. с.</small></dd>
+            </div>
+            <div>
+                <dt>Крутящий момент</dt>
+                <dd>750 <small>Н·м</small></dd>
+            </div>
+            <div>
+                <dt>0–100 км/ч</dt>
+                <dd>3,3 <small>с</small></dd>
+            </div>
+            <div>
+                <dt>Объём двигателя</dt>
+                <dd>4,4 <small>л</small></dd>
+            </div>
+        </dl>
+        <div class="details">
+            <div>
+                <h3>Технологии</h3>
+                <ul>
+                    <li>M TwinPower Turbo</li>
+                    <li>8-ступенчатая M Steptronic</li>
+                    <li>Полный привод M xDrive</li>
+                    <li>Адаптивная подвеска M</li>
+                </ul>
+            </div>
+            <!-- Описание автомобиля -->
+            <p>На прямой слышен низкий рокот V8. В повороте система M xDrive распределяет тягу между осями, помогая седану держать траекторию.</p>
+            <a id="show" href="M5-Mouse.html">
+                   3D Обзор ↗
+            </a>
+
+            <a id="show" href="M5-Pacific (2).html">
+                   ТЕСТ ДРАЙВ ↗
+            </a>
+        </div>
+        <footer><i></i><b id="edition">M5 Competition / M xDrive</b></footer>
+    </section>
+</main>
+    
+</body>
+</html>

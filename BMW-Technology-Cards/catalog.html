@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08090b">
+  <title>Каталог BMW — подбор и сравнение моделей</title>
+  <link rel="stylesheet" href="css/history.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/catalog.css">
+  <script src="js/menu.js" defer></script>
+  <script src="js/catalog.js" defer></script>
+</head>
+<body id="top">
+  <header class="topbar"></header>
+  <!-- Общие контурные значки для кнопок -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="heart" viewBox="0 0 24 24">
+      <path d="M12 21 3.6 12.4C-2 6.3 6-1 12 5.8 18-1 26 6.3 20.4 12.4Z"/>
+    </symbol>
+    <symbol id="bars" viewBox="0 0 24 24">
+      <path d="M5 20V10M12 20V4M19 20V7"/>
+    </symbol>
+    <symbol id="glass" viewBox="0 0 24 24">
+      <circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+    </symbol>
+  </svg>
+  <main>
+    <div class="heading">
+      <div>
+        <div class="eyebrow">BMW &nbsp; / &nbsp; Модельный ряд</div>
+        <h1>Каталог BMW<span>.</span></h1>
+      </div>
+      <div class="actions">
+        <button id="favorites" aria-pressed="false">
+          <svg><use href="#heart"/></svg>Избранное <b id="saved">0</b>
+        </button>
+        <button id="compare" aria-haspopup="dialog">
+          <svg><use href="#bars"/></svg>Сравнить <b id="total">0</b>
+        </button>
+      </div>
+    </div>
+    <div class="toolbar">
+      <div id="types" role="group" aria-label="Кузов">
+        <button aria-pressed="true">Все модели</button>
+        <button aria-pressed="false">Купе</button>
+        <button aria-pressed="false">Седан</button>
+        <button aria-pressed="false">Кроссовер</button>
+      </div>
+      <label class="search">
+        <svg><use href="#glass"/></svg>
+        <input id="query" type="search" placeholder="Поиск модели" aria-label="Поиск модели">
+      </label>
+      <select id="sort" aria-label="Сортировка">
+        <option value="default">По умолчанию</option>
+        <option value="hp">Сначала мощнее</option>
+        <option value="time">Сначала быстрее</option>
+        <option value="name">По названию</option>
+      </select>
+    </div>
+    <div class="status">
+      <span id="count" role="status"></span>
+      <button id="reset" hidden>Сбросить фильтры ×</button>
+    </div>
+    <noscript>Включите JavaScript для подбора и сравнения автомобилей.</noscript>
+    <div id="grid"></div>
+    <p class="note">Для каждой серии показана одна модификация. Характеристики относятся к указанной версии, фотографии иллюстративные. В заявку передаётся модель автомобиля.</p>
+    <div class="end"><a href="history.html">История BMW ↗</a><a href="#top">Наверх ↑</a></div>
+  </main>
+  <dialog id="window" aria-labelledby="title">
+    <button class="close" aria-label="Закрыть" autofocus>×</button>
+    <div id="content"></div>
+  </dialog>
+  <div id="toast" role="status"></div>
+</body>
+</html>

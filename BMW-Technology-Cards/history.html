@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>История BMW — от авиации до BMW M</title>
+  <link rel="stylesheet" href="css/history.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/modal.css">
+  <link rel="stylesheet" href="css/chronicle.css">
+  <script src="js/menu.js" defer></script>
+  <script src="js/modal.js" defer></script>
+  <script src="js/chronicle.js" defer></script>
+</head>
+<body id="top">
+  <header class="topbar"></header>
+  <main>
+    <!-- Фотографии из исходного проекта -->
+    <section class="cover" aria-label="История BMW">
+      <img id="photo" src="frames/frame_006.webp" alt="BMW M4 в студии, вид спереди в три четверти">
+      <div class="intro">
+        <div class="tag">Мюнхен &nbsp; / &nbsp; С 1916 года</div>
+        <h1>История <br>BMW<span>.</span></h1>
+        <p>От авиационных двигателей до спортивных купе и гибридных седанов BMW M.</p>
+        <a class="start" href="#timeline">К хронологии <span>↓</span></a>
+      </div>
+      <div class="controls">
+        <span id="caption" aria-live="polite">BMW M4 &nbsp; / &nbsp; 01 — 04</span>
+        <button id="prev" aria-label="Предыдущее фото">←</button>
+        <button id="next" aria-label="Следующее фото">→</button>
+      </div>
+    </section>
+    <section class="chapter" id="timeline">
+      <div class="tag">01 &nbsp; / &nbsp; Хронология</div>
+      <h2>Ключевые даты</h2>
+      <div id="years" role="group" aria-label="Выберите год"></div>
+      <article aria-live="polite" aria-atomic="true">
+        <strong id="year">1916</strong>
+        <div>
+          <h3 id="event-title">Начало в Мюнхене</h3>
+          <p id="story">7 марта 1916 года в Мюнхене появилась авиастроительная компания Bayerische Flugzeugwerke. Именно от этой даты BMW ведёт свою историю. Название Bayerische Motoren Werke возникло годом позже, когда двигателестроительная фирма Rapp Motorenwerke сменила имя.</p>
+        </div>
+      </article>
+      <noscript>Для выбора дат и сравнения моделей включите JavaScript.</noscript>
+    </section>
+    <section class="chapter" id="compare">
+      <div class="tag">02 &nbsp; / &nbsp; Сравнение поколений</div>
+      <h2>Эволюция BMW M5</h2>
+      <p>Выберите два седана и сравните их двигатели, мощность и разгон.</p>
+      <div class="choices">
+        <label>Первая модель<select id="first"></select></label>
+        <label>Вторая модель<select id="second"></select></label>
+      </div>
+      <div id="results" aria-live="polite"></div>
+      <small>Указаны годы дебюта поколений. Для E34 выбрана ранняя версия, для F90 — Competition. У гибрида G90 приведены суммарные показатели системы на момент премьеры.</small>
+      <button type="button" id="m5-info-button" aria-haspopup="dialog" aria-controls="m5-info">Характеристики BMW M5 Competition ↗</button>
+    </section>
+  </main>
+  <footer>
+    <details>
+      <summary>Источники BMW</summary>
+      <a href="https://www.bmwgroup.com/en/company/history.html">История BMW Group ↗</a>
+      <a href="https://www.bmw-m.com/en/topics/magazine-article-pool/bmw-m3-f80-and-bmw-m4-f82.html">Первое купе M4 ↗</a>
+      <a href="https://www.bmw-m.com/en/topics/magazine-article-pool/the-generations-of-the-bmw-m5-an-overview.html">Поколения BMW M5 ↗</a>
+      <a href="https://www.press.bmwgroup.com/global/article/detail/T0443252EN/the-all-new-bmw-m5">Гибридный M5 ↗</a>
+    </details>
+    <a href="#top">Наверх ↑</a>
+  </footer>
+</body>
+</html>
